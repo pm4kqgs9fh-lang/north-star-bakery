@@ -32,6 +32,7 @@
       <h1>Our Breads, Pastries, and Cakes</h1>
       <p class="lead">Everything here is mixed, shaped, and baked by hand in small batches. Prices are shown as ranges because size, fillings, and decoration change the final cost.</p>
       <p>We do not take payment online. To reserve something, <a href="contact.html">send a pre-order request</a> and pay when you pick up.</p>
+      <p>Building an order? Choose "Add to my list" on each item, then <a href="#my-list">jump to my pre-order list</a>.</p>
     </div>
     <!-- Category 1: Breads -->
     <section aria-labelledby="breads-heading">
@@ -55,26 +56,31 @@
           <h3>Signature Loaf</h3>
           <p>Country rye with a dark, flour-dusted crust and a tender, tangy crumb.</p>
           <p class="price">$9 to $11</p>
+          <button type="button" class="save-button" data-id="signature-loaf">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Country sourdough</h3>
           <p>A classic white sourdough for toast, sandwiches, and soup nights.</p>
           <p class="price">$8 to $10</p>
+          <button type="button" class="save-button" data-id="country-sourdough">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Seeded multigrain</h3>
           <p>Whole grains with sunflower, flax, and pumpkin seeds.</p>
           <p class="price">$8 to $10</p>
+          <button type="button" class="save-button" data-id="seeded-multigrain">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Baguette</h3>
           <p>Crisp outside, soft inside, baked twice a day.</p>
           <p class="price">$4 to $5</p>
+          <button type="button" class="save-button" data-id="baguette">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Dinner rolls</h3>
           <p>Soft pull-apart rolls, sold by the half dozen.</p>
           <p class="price">$6 to $8</p>
+          <button type="button" class="save-button" data-id="dinner-rolls">Add to my list</button>
         </li>
       </ul>
     </section>
@@ -88,26 +94,31 @@
           <h3>Butter croissant</h3>
           <p>Flaky layers folded by hand over two days.</p>
           <p class="price">$4 to $5</p>
+          <button type="button" class="save-button" data-id="butter-croissant">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Cinnamon roll</h3>
           <p>Soft, swirled, and finished with vanilla icing.</p>
           <p class="price">$4 to $6</p>
+          <button type="button" class="save-button" data-id="cinnamon-roll">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Seasonal fruit danish</h3>
           <p>Filled with whatever fruit our local farms have this month.</p>
           <p class="price">$4 to $6</p>
+          <button type="button" class="save-button" data-id="fruit-danish">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Cookies</h3>
           <p>Chocolate chunk, iced lemon, cinnamon swirl, and more, sold one at a time.</p>
           <p class="price">$2 to $4 each</p>
+          <button type="button" class="save-button" data-id="cookies">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Cookie tray</h3>
           <p>A dozen assorted cookies for school events, offices, and parties.</p>
           <p class="price">$22 to $28</p>
+          <button type="button" class="save-button" data-id="cookie-tray">Add to my list</button>
         </li>
       </ul>
     </section>
@@ -121,33 +132,48 @@
           <h3>Six-inch celebration cake</h3>
           <p>Serves 6 to 8. Choose vanilla, chocolate, or lemon with buttercream.</p>
           <p class="price">$32 to $45</p>
+          <button type="button" class="save-button" data-id="six-inch-cake">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Eight-inch celebration cake</h3>
           <p>Serves 12 to 16, with a custom message on top.</p>
           <p class="price">$48 to $65</p>
+          <button type="button" class="save-button" data-id="eight-inch-cake">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Cupcakes</h3>
           <p>Sold by the dozen in up to two flavors.</p>
           <p class="price">$30 to $42</p>
+          <button type="button" class="save-button" data-id="cupcakes">Add to my list</button>
         </li>
         <li class="card product">
           <h3>Event sheet cake</h3>
           <p>Serves 30 to 60 for offices, schools, and receptions.</p>
           <p class="price">$70 to $140</p>
+          <button type="button" class="save-button" data-id="sheet-cake">Add to my list</button>
         </li>
       </ul>
+    </section>
+
+    <!-- Saved pre-order list: filled in by js/script.js and remembered with localStorage -->
+    <section id="my-list" class="saved-list" aria-labelledby="list-heading">
+      <h2 id="list-heading">My pre-order list (0)</h2>
+      <p id="list-message" aria-live="polite">Your list is empty. Choose "Add to my list" on anything you would like to reserve.</p>
+      <ul id="saved-items"></ul>
+      <p id="list-actions" class="hidden">
+        <a class="button" href="contact.html">Send my list to the pre-order form</a>
+        <button type="button" id="clear-list" class="small-button">Clear my list</button>
+      </p>
     </section>
 
     <!-- How to order, since there is no online checkout -->
     <section aria-labelledby="order-heading">
       <h2 id="order-heading">How to order</h2>
       <ol>
-        <li>Choose what you would like from the lists above.</li>
-        <li>Fill out the <a href="contact.html">pre-order request form</a> with your pickup date and any allergy notes.</li>
-        <li>We will email you to confirm the order and the final price.</li>
-        <li>Pick up and pay at the bakery.</li>
+        <li>Choose "Add to my list" on what you would like. Your list is saved on this device.</li>
+        <li>Open the <a href="contact.html">pre-order request form</a>. Your list is filled in for you.</li>
+        <li>Add your pickup date and any allergy notes, then send the request.</li>
+        <li>We will email you to confirm the order and the final price. Pick up and pay at the bakery.</li>
       </ol>
       <p><a class="button" href="contact.html">Start a pre-order request</a></p>
     </section>
@@ -159,6 +185,9 @@
     <p>Open Tuesday through Sunday. <a href="contact.html">See hours and send a pre-order request</a>.</p>
     <p><small>&copy; 2026 North Star Bakery. All rights reserved.</small></p>
   </footer>
+
+  <!-- Site script: saved pre-order list and form checks -->
+  <script src="js/script.js"></script>
 
 </body>
 </html>

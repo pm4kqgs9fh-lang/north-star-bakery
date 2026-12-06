@@ -47,10 +47,12 @@
             <p>
               <label for="name">Full name (required)</label>
               <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+              <span class="error" id="name-error"></span>
             </p>
             <p>
               <label for="email">Email address (required)</label>
               <input type="email" id="email" name="email" autocomplete="email" required maxlength="100" placeholder="you@example.com">
+              <span class="error" id="email-error"></span>
             </p>
           </fieldset>
 
@@ -64,17 +66,21 @@
                 <option value="event">Event or large order</option>
                 <option value="question">General question</option>
               </select>
+              <span class="error" id="request-type-error"></span>
             </p>
             <p>
               <!-- The min attribute blocks dates before the earliest pickup day. -->
               <label for="pickup-date">Pickup date</label>
               <input type="date" id="pickup-date" name="pickup-date" min="2026-12-08" aria-describedby="pickup-hint">
               <small class="hint" id="pickup-hint">Needed for pre-orders. Please allow at least 48 hours, or 72 hours for cakes. We are closed on Mondays.</small>
+              <span class="error" id="pickup-date-error"></span>
             </p>
             <p>
               <label for="item-details">Item details (required)</label>
               <textarea id="item-details" name="item-details" rows="5" cols="40" required minlength="10" maxlength="600" aria-describedby="item-hint"></textarea>
               <small class="hint" id="item-hint">Tell us what you would like and how many, or type your question. For example: 2 Signature Loaves and 1 cookie tray.</small>
+              <span class="error" id="item-details-error"></span>
+              <small class="hint hidden" id="prefill-note">We filled this in from your saved pre-order list. Change the numbers if you would like more than one.</small>
             </p>
             <p>
               <label for="allergy-notes">Allergy notes (optional)</label>
@@ -85,6 +91,9 @@
 
           <p><button type="submit">Send request</button></p>
         </form>
+
+        <!-- Filled in by js/script.js after a valid request is sent -->
+        <p id="form-confirmation" class="confirmation hidden" aria-live="polite"></p>
       </section>
 
       <div class="contact-info">
@@ -144,6 +153,9 @@
     <p>Open Tuesday through Sunday. <a href="index.html">Back to the home page</a>.</p>
     <p><small>&copy; 2026 North Star Bakery. All rights reserved.</small></p>
   </footer>
+
+  <!-- Site script: saved pre-order list and form checks -->
+  <script src="js/script.js"></script>
 
 </body>
 </html>
