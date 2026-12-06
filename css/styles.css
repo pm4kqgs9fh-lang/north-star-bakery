@@ -1,0 +1,447 @@
+/* ==========================================================
+   North Star Bakery styles
+   One stylesheet for all four pages.
+
+   Colors (4):
+     cream  #FBF5EC  page background
+     white  #FFFFFF  header, cards, form fields, text on dark areas
+     brown  #684637  text, navigation bar, footer, borders (from the logo)
+     rust   #963B15  links and buttons
+
+   Fonts (2):
+     Lora       headings
+     Open Sans  body text
+
+   Mobile first: the styles below are written for phones.
+   The media queries at the bottom change the layout for
+   tablets and desktops.
+   ========================================================== */
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #684637;
+  background-color: #FBF5EC;
+}
+
+/* Images and video shrink to fit small screens */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+audio {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ---------- Text ---------- */
+h1,
+h2,
+h3,
+legend,
+caption {
+  font-family: "Lora", serif;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #684637;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+}
+
+/* Keeps lines of text from getting too long to read */
+p {
+  max-width: 700px;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+small {
+  font-size: 0.9rem;
+}
+
+address {
+  font-style: normal;
+  margin-bottom: 16px;
+}
+
+/* ---------- Links and buttons ---------- */
+a {
+  color: #963B15;
+  font-weight: 600;
+}
+
+a:hover {
+  color: #684637;
+}
+
+.button,
+button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #963B15;
+  color: #FFFFFF;
+  border: 2px solid #963B15;
+  border-radius: 8px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover {
+  background-color: #684637;
+  border-color: #684637;
+  color: #FFFFFF;
+}
+
+/* Shows keyboard users which link, button, or field they are on */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #963B15;
+  outline-offset: 2px;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 16px;
+  background-color: #FFFFFF;
+  text-align: center;
+}
+
+.logo {
+  width: 140px;
+}
+
+.tagline {
+  margin: 8px 16px 16px;
+  font-family: "Lora", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+nav {
+  width: 100%;
+  background-color: #684637;
+}
+
+/* Flexbox puts the links in a row and lets them wrap on very small screens */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+nav a:focus {
+  outline-color: #FFFFFF;
+}
+
+/* The link for the page you are on */
+nav a.current {
+  background-color: #FBF5EC;
+  color: #684637;
+}
+
+/* ---------- Main content ---------- */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+section,
+.intro {
+  margin-bottom: 32px;
+}
+
+main img,
+video {
+  display: block;
+  border-radius: 8px;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- Cards (Flexbox) ----------
+   On phones each card is full width, so the cards stack.
+   The media queries make them 2 and then 4 per row. */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2%;
+  row-gap: 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  width: 100%;
+  padding: 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #684637;
+  border-radius: 8px;
+}
+
+.card p {
+  margin: 0 0 8px;
+}
+
+.price {
+  font-weight: 700;
+}
+
+/* ---------- Image next to text (Flexbox) ----------
+   Stacked on phones, side by side on larger screens. */
+.media-row,
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.media-row img {
+  width: 100%;
+}
+
+/* ---------- Table ---------- */
+table {
+  width: 100%;
+  margin-bottom: 16px;
+  background-color: #FFFFFF;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid #684637;
+  text-align: left;
+}
+
+thead th {
+  background-color: #684637;
+  color: #FFFFFF;
+}
+
+/* ---------- Form ---------- */
+fieldset {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 2px solid #684637;
+  border-radius: 8px;
+}
+
+legend {
+  padding: 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background-color: #FFFFFF;
+  color: #684637;
+  border: 2px solid #684637;
+  border-radius: 8px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 1rem;
+}
+
+.hint {
+  display: block;
+  margin-top: 4px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 24px 16px;
+  background-color: #684637;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+footer p {
+  margin: 4px auto;
+}
+
+footer a,
+footer a:hover {
+  color: #FFFFFF;
+}
+
+footer a:focus {
+  outline-color: #FFFFFF;
+}
+
+/* ==========================================================
+   Tablets and larger screens (768px and up)
+   ========================================================== */
+@media (min-width: 768px) {
+  body {
+    font-size: 18px;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  /* Logo and tagline sit side by side, with the navigation below */
+  header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 24px;
+    text-align: left;
+  }
+
+  .logo {
+    width: 170px;
+    margin-right: 24px;
+  }
+
+  .tagline {
+    max-width: 350px;
+    font-size: 1.4rem;
+  }
+
+  nav ul {
+    gap: 16px;
+  }
+
+  nav a {
+    padding: 8px 16px;
+  }
+
+  /* More space around the content */
+  main {
+    padding: 40px 32px;
+  }
+
+  section,
+  .intro {
+    margin-bottom: 48px;
+  }
+
+  /* Two cards per row */
+  .card {
+    width: 49%;
+  }
+
+  /* Image and text side by side */
+  .media-row,
+  .contact-layout {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  /* Each side gets an equal share. min-width: 0 lets a wide image shrink to fit. */
+  .media-row > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Contact page: form on the left, location and hours on the right */
+  .contact-form {
+    flex: 3;
+    min-width: 0;
+  }
+
+  .contact-info {
+    flex: 2;
+    min-width: 0;
+  }
+}
+
+/* ==========================================================
+   Desktops (1024px and up)
+   ========================================================== */
+@media (min-width: 1024px) {
+  /* Four cards per row */
+  .card {
+    width: 23.5%;
+  }
+}
