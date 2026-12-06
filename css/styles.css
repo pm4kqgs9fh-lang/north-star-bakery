@@ -328,6 +328,81 @@ textarea {
   margin-top: 4px;
 }
 
+/* ---------- Saved list and form messages (used by js/script.js) ---------- */
+.hidden {
+  display: none;
+}
+
+.saved-list {
+  padding: 16px;
+  background-color: #FFFFFF;
+  border: 2px solid #684637;
+  border-radius: 8px;
+}
+
+.saved-list ul {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Flexbox puts the item name on the left and its Remove button on the right */
+.saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #684637;
+}
+
+/* Space between the two buttons under the list */
+.saved-list .button {
+  margin: 0 8px 8px 0;
+}
+
+/* White buttons with a rust outline for the smaller actions */
+.save-button,
+.small-button {
+  background-color: #FFFFFF;
+  color: #963B15;
+}
+
+.small-button {
+  padding: 4px 12px;
+  font-size: 0.9rem;
+}
+
+/* A product that is on the list gets a filled brown button */
+.save-button.saved {
+  background-color: #684637;
+  border-color: #684637;
+  color: #FFFFFF;
+}
+
+/* Error message under a form field */
+.error {
+  display: block;
+  margin-top: 4px;
+  color: #963B15;
+  font-weight: 700;
+}
+
+/* Thicker rust border on a field that needs fixing */
+.input-error {
+  border-width: 3px;
+  border-color: #963B15;
+}
+
+.confirmation {
+  padding: 16px;
+  background-color: #684637;
+  color: #FFFFFF;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
 /* ---------- Footer ---------- */
 footer {
   padding: 24px 16px;
