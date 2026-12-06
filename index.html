@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="North Star Bakery is a neighborhood bakery with handmade breads, pastries, and cakes. Stop in on your commute or pre-order for your family or event.">
   <title>North Star Bakery | Handmade Bread, Pastries, and Cakes</title>
+  <!-- Web fonts: Lora for headings, Open Sans for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+  <!-- Site styles: one external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
   <!-- Site header: logo, tagline, and the same navigation on every page -->
   <header>
-    <img src="images/bakery-logo_c.png" alt="North Star Bakery logo" width="167" height="143">
-    <p>Handmade bread and pastries, baked fresh for the neighborhood every morning.</p>
+    <img class="logo" src="images/bakery-logo_c.png" alt="North Star Bakery logo" width="167" height="143">
+    <p class="tagline">Handmade bread and pastries, baked fresh for the neighborhood every morning.</p>
     <nav aria-label="Main">
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="index.html" class="current" aria-current="page">Home</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -23,11 +28,13 @@
   </header>
 
   <main>
-    <h1>Welcome to North Star Bakery</h1>
-
     <!-- Welcome message -->
-    <p>Good morning, neighbor. We are a small bakery on the corner, and we bake everything by hand before the sun comes up. Whether you are grabbing a croissant on the way to the train, picking up bread for family dinner, or planning a celebration, there is a warm loaf here with your name on it.</p>
-    <p>Want to be sure we save your favorite? <a href="contact.html">Send us a pre-order request</a> and we will have it ready for pickup.</p>
+    <div class="intro">
+      <h1>Welcome to North Star Bakery</h1>
+      <p class="lead">Good morning, neighbor. We are a small bakery on the corner, and we bake everything by hand before the sun comes up. Whether you are grabbing a croissant on the way to the train, picking up bread for family dinner, or planning a celebration, there is a warm loaf here with your name on it.</p>
+      <p>Want to be sure we save your favorite? Send us a pre-order request and we will have it ready for pickup.</p>
+      <p><a class="button" href="contact.html">Start a pre-order request</a></p>
+    </div>
 
     <!-- Audio welcome message with fallback text for browsers that cannot play it -->
     <section aria-labelledby="audio-heading">
@@ -39,14 +46,26 @@
       </audio>
     </section>
 
-    <!-- "What we're known for" summary -->
+    <!-- "What we're known for" summary: cards stack on phones and sit in a row on larger screens -->
     <section aria-labelledby="known-heading">
       <h2 id="known-heading">What we're known for</h2>
-      <ul>
-        <li><strong>The Signature Loaf.</strong> A dark, slow-fermented country rye that sells out most mornings.</li>
-        <li><strong>Pastries for the commute.</strong> Butter croissants and cinnamon rolls, ready when the doors open at 6:30 a.m.</li>
-        <li><strong>Cakes for the big days.</strong> Birthday, wedding, and office cakes made to order for families and event planners.</li>
-        <li><strong>Knowing our neighbors.</strong> We remember your usual, and we donate the day's unsold bread to the community pantry.</li>
+      <ul class="card-row">
+        <li class="card">
+          <h3>The Signature Loaf</h3>
+          <p>A dark, slow-fermented country rye that sells out most mornings.</p>
+        </li>
+        <li class="card">
+          <h3>Pastries for the commute</h3>
+          <p>Butter croissants and cinnamon rolls, ready when the doors open at 6:30 a.m.</p>
+        </li>
+        <li class="card">
+          <h3>Cakes for the big days</h3>
+          <p>Birthday, wedding, and office cakes made to order for families and event planners.</p>
+        </li>
+        <li class="card">
+          <h3>Knowing our neighbors</h3>
+          <p>We remember your usual, and we donate the day's unsold bread to the community pantry.</p>
+        </li>
       </ul>
       <p><a href="products.html">See everything we bake</a>.</p>
     </section>
@@ -54,29 +73,37 @@
     <!-- Featured item of the week, using a responsive image -->
     <section aria-labelledby="featured-heading">
       <h2 id="featured-heading">Featured item of the week</h2>
-      <h3>The Neighborhood Cookie Tray</h3>
-      <!-- The picture element shows the wide photo on larger screens and the square photo on small screens -->
-      <picture>
-        <source media="(min-width: 900px)" srcset="images/bakery-feature-large_c.png" width="800" height="400">
-        <img src="images/bakery-feature-small_c.png" alt="Wooden trays of assorted cookies in the bakery case, including chocolate chunk, glazed, and sugar-topped sandwich cookies." width="320" height="320">
-      </picture>
-      <p>This week we are filling trays with a dozen of our most-loved cookies: brown butter chocolate chunk, iced lemon, cinnamon swirl, and almond sugar sandwich. It is the easy answer for a school event, an office meeting, or a Friday night at home.</p>
-      <p><strong>Price range:</strong> $22 to $28 per dozen.</p>
-      <p><a href="contact.html">Pre-order a cookie tray</a> at least 48 hours ahead.</p>
+      <div class="media-row">
+        <!-- The picture element shows the wide photo on larger screens and the square photo on small screens -->
+        <picture>
+          <source media="(min-width: 48em)" srcset="images/bakery-feature-large_c.png" width="800" height="400">
+          <img src="images/bakery-feature-small_c.png" alt="Wooden trays of assorted cookies in the bakery case, including chocolate chunk, glazed, and sugar-topped sandwich cookies." width="320" height="320">
+        </picture>
+        <div>
+          <h3>The Neighborhood Cookie Tray</h3>
+          <p>This week we are filling trays with a dozen of our most-loved cookies: brown butter chocolate chunk, iced lemon, cinnamon swirl, and almond sugar sandwich. It is the easy answer for a school event, an office meeting, or a Friday night at home.</p>
+          <p><strong>Price range:</strong> $22 to $28 per dozen. Please order at least 48 hours ahead.</p>
+          <p><a class="button" href="contact.html">Pre-order a cookie tray</a></p>
+        </div>
+      </div>
     </section>
 
     <!-- Hours and location snippet -->
     <section aria-labelledby="visit-heading">
       <h2 id="visit-heading">Hours and location</h2>
-      <img src="images/bakery-storefront_c.png" alt="The front window of North Star Bakery, with shelves of fresh loaves, rolls, and pastries beside a gray-green wooden door." width="600" height="358">
-      <p>Find us at 123 Main Street, Your Town, ST 00000, two blocks from the train station.</p>
-      <ul>
-        <li>Tuesday to Friday: 6:30 a.m. to 6:00 p.m.</li>
-        <li>Saturday: 7:00 a.m. to 4:00 p.m.</li>
-        <li>Sunday: 7:00 a.m. to 2:00 p.m.</li>
-        <li>Monday: Closed</li>
-      </ul>
-      <p><a href="contact.html">Get full hours, directions, and contact details</a>.</p>
+      <div class="media-row">
+        <img src="images/bakery-storefront_c.png" alt="The front window of North Star Bakery, with shelves of fresh loaves, rolls, and pastries beside a gray-green wooden door." width="600" height="358">
+        <div>
+          <p>Find us at 123 Main Street, Your Town, ST 00000, two blocks from the train station.</p>
+          <ul>
+            <li>Tuesday to Friday: 6:30 a.m. to 6:00 p.m.</li>
+            <li>Saturday: 7:00 a.m. to 4:00 p.m.</li>
+            <li>Sunday: 7:00 a.m. to 2:00 p.m.</li>
+            <li>Monday: Closed</li>
+          </ul>
+          <p><a href="contact.html">Get full hours, directions, and contact details</a>.</p>
+        </div>
+      </div>
     </section>
   </main>
 

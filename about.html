@@ -5,18 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The story of North Star Bakery, how we source our ingredients, and the people who bake for the neighborhood every morning.">
   <title>About | North Star Bakery</title>
+  <!-- Web fonts: Lora for headings, Open Sans for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+  <!-- Site styles: one external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
   <!-- Site header: logo, tagline, and the same navigation on every page -->
   <header>
-    <img src="images/bakery-logo_c.png" alt="North Star Bakery logo" width="167" height="143">
-    <p>Handmade bread and pastries, baked fresh for the neighborhood every morning.</p>
+    <img class="logo" src="images/bakery-logo_c.png" alt="North Star Bakery logo" width="167" height="143">
+    <p class="tagline">Handmade bread and pastries, baked fresh for the neighborhood every morning.</p>
     <nav aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="products.html">Products</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="about.html" class="current" aria-current="page">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -45,21 +50,27 @@
       </ul>
     </section>
 
-    <!-- Staff highlights -->
+    <!-- Staff highlights: one card per person -->
     <section aria-labelledby="team-heading">
       <h2 id="team-heading">Meet the team</h2>
-
-      <h3>Maya Ortiz, founder and head baker</h3>
-      <p>Maya starts the ovens at 3:00 a.m. and still shapes the Signature Loaf herself. She learned to bake rye bread in her grandmother's kitchen.</p>
-
-      <h3>Daniel Kim, pastry lead</h3>
-      <p>Daniel folds every croissant by hand and is the reason there is a line for cinnamon rolls on Saturday mornings.</p>
-
-      <h3>Priya Shah, cake designer</h3>
-      <p>Priya works with families and event planners to design birthday, wedding, and office cakes. She keeps careful allergy notes for every order.</p>
-
-      <h3>Sam Reed, front of house</h3>
-      <p>Sam knows most regulars by name and usually has your order bagged before you reach the counter.</p>
+      <ul class="card-row">
+        <li class="card">
+          <h3>Maya Ortiz, founder and head baker</h3>
+          <p>Maya starts the ovens at 3:00 a.m. and still shapes the Signature Loaf herself. She learned to bake rye bread in her grandmother's kitchen.</p>
+        </li>
+        <li class="card">
+          <h3>Daniel Kim, pastry lead</h3>
+          <p>Daniel folds every croissant by hand and is the reason there is a line for cinnamon rolls on Saturday mornings.</p>
+        </li>
+        <li class="card">
+          <h3>Priya Shah, cake designer</h3>
+          <p>Priya works with families and event planners to design birthday, wedding, and office cakes. She keeps careful allergy notes for every order.</p>
+        </li>
+        <li class="card">
+          <h3>Sam Reed, front of house</h3>
+          <p>Sam knows most regulars by name and usually has your order bagged before you reach the counter.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- Behind-the-scenes video with fallback text for browsers that cannot play it -->
