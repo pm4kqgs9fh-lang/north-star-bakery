@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send North Star Bakery a pre-order request or a question, and find our address and hours of operation.">
+  <title>Contact and Pre-Orders | North Star Bakery</title>
+</head>
+<body>
+
+  <!-- Site header: logo, tagline, and the same navigation on every page -->
+  <header>
+    <img src="images/bakery-logo_c.png" alt="North Star Bakery logo" width="167" height="143">
+    <p>Handmade bread and pastries, baked fresh for the neighborhood every morning.</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contact Us and Pre-Order</h1>
+    <p>Use the form below to reserve bread, pastries, or a cake for pickup, or to ask us a question. We reply by email within one business day. You pay when you pick up.</p>
+
+    <!-- Inquiry and pre-order request form -->
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Inquiry and pre-order request</h2>
+      <p>Fields marked "required" must be filled in before you send the form.</p>
+
+      <form action="#" method="post">
+
+        <fieldset>
+          <legend>Your contact details</legend>
+          <p>
+            <label for="name">Full name (required)</label><br>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+          </p>
+          <p>
+            <label for="email">Email address (required)</label><br>
+            <input type="email" id="email" name="email" autocomplete="email" required maxlength="100" placeholder="you@example.com">
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your request</legend>
+          <p>
+            <label for="request-type">Request type (required)</label><br>
+            <select id="request-type" name="request-type" required>
+              <option value="">Choose one</option>
+              <option value="pre-order">Pre-order for pickup</option>
+              <option value="event">Event or large order</option>
+              <option value="question">General question</option>
+            </select>
+          </p>
+          <p>
+            <!-- The min attribute blocks dates before the earliest pickup day. It is a fixed date because this stage has no JavaScript. -->
+            <label for="pickup-date">Pickup date</label><br>
+            <input type="date" id="pickup-date" name="pickup-date" min="2026-12-08" aria-describedby="pickup-hint"><br>
+            <small id="pickup-hint">Needed for pre-orders. Please allow at least 48 hours, or 72 hours for cakes. We are closed on Mondays.</small>
+          </p>
+          <p>
+            <label for="item-details">Item details (required)</label><br>
+            <textarea id="item-details" name="item-details" rows="5" cols="40" required minlength="10" maxlength="600" aria-describedby="item-hint"></textarea><br>
+            <small id="item-hint">Tell us what you would like and how many, or type your question. For example: 2 Signature Loaves and 1 cookie tray.</small>
+          </p>
+          <p>
+            <label for="allergy-notes">Allergy notes (optional)</label><br>
+            <textarea id="allergy-notes" name="allergy-notes" rows="3" cols="40" maxlength="300" aria-describedby="allergy-hint"></textarea><br>
+            <small id="allergy-hint">Let us know about nuts, dairy, eggs, gluten, or anything else we should avoid. Our kitchen handles wheat, nuts, eggs, and dairy every day.</small>
+          </p>
+        </fieldset>
+
+        <p><button type="submit">Send request</button></p>
+      </form>
+    </section>
+
+    <!-- Location information -->
+    <section aria-labelledby="location-heading">
+      <h2 id="location-heading">Location</h2>
+      <address>
+        North Star Bakery<br>
+        123 Main Street<br>
+        Your Town, ST 00000<br>
+        Phone: <a href="tel:+15550100142">(555) 010-0142</a><br>
+        Email: <a href="mailto:hello@northstarbakery.example">hello@northstarbakery.example</a>
+      </address>
+      <p>We are on the corner of Main Street and Polaris Avenue, two blocks from the train station. Street parking is free for 30 minutes, and there is a bike rack by the front door.</p>
+    </section>
+
+    <!-- Hours of operation -->
+    <section aria-labelledby="hours-heading">
+      <h2 id="hours-heading">Hours of operation</h2>
+      <table>
+        <caption>Weekly bakery hours</caption>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Monday</th>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <th scope="row">Tuesday to Friday</th>
+            <td>6:30 a.m. to 6:00 p.m.</td>
+          </tr>
+          <tr>
+            <th scope="row">Saturday</th>
+            <td>7:00 a.m. to 4:00 p.m.</td>
+          </tr>
+          <tr>
+            <th scope="row">Sunday</th>
+            <td>7:00 a.m. to 2:00 p.m.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Pre-orders can be picked up any time we are open. The Signature Loaf often sells out by noon, so reserving ahead is the best way to get one.</p>
+    </section>
+  </main>
+
+  <!-- Site footer: the same on every page -->
+  <footer>
+    <p>North Star Bakery, 123 Main Street, Your Town, ST 00000</p>
+    <p>Open Tuesday through Sunday. <a href="index.html">Back to the home page</a>.</p>
+    <p><small>&copy; 2026 North Star Bakery. All rights reserved.</small></p>
+  </footer>
+
+</body>
+</html>
